@@ -11,7 +11,6 @@ Aplikasi chat web real-time bergaya IRC dengan fitur:
 - Kirim gambar maksimal 2 MB lewat tombol ikon gambar di sebelah kanan input teks
 - Perintah `/nick NamaBaru`, `/me aksi`, sorotan & notifikasi suara `@mention`, serta kedip merah pada tab dengan pesan baru
 - Tema Klasik Putih-Abu & Dark Mode, responsive untuk desktop dan ponsel
-- Siap deploy ke Render (`process.env.PORT`)
 
 ## Cara Menjalankan di Lokal
 ```bash
