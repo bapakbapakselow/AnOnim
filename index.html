@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AnOnim</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- LAYAR 1: Form Nickname Unik + Anti-Bot -->
+    <div id="login-screen" class="overlay">
+        <form id="login-form" class="login-box">
+            <img src="logo_anonim.png" alt="AnOnim" class="login-logo">
+            <p>Masukkan nickname unik untuk mulai mengobrol</p>
+            <input type="text" id="nickname-input" placeholder="Contoh: Neo2026" maxlength="20" required autocomplete="off">
+
+            <!-- Honeypot: Jebakan tersembunyi khusus bot -->
+            <input type="text" id="hp-website" name="website" tabindex="-1" autocomplete="off" class="hp-field">
+
+            <!-- Soal Hitungan Anti-Bot Mandiri -->
+            <div class="captcha-row">
+                <label for="captcha-input">Verifikasi: <strong id="captcha-question">...</strong> =</label>
+                <input type="number" id="captcha-input" placeholder="?" required autocomplete="off">
+            </div>
+
+            <div id="login-error" class="error-text"></div>
+            <button type="submit">Connect</button>
+        </form>
+    </div>
+
+    <!-- LAYAR 2: Antarmuka Utama AnOnim -->
+    <div id="chat-screen" class="mirc-container hidden">
+        <!-- Header Bar -->
+        <div class="top-bar">
+			<div class="brand-area">
+                <img src="logo_anonim.png" alt="AnOnim" class="topbar-logo">
+            </div>
+            <div id="tab-bar" class="tab-bar">
+                <button id="tab-ch-global" class="tab tab-ch active" onclick="switchToChannel('#global')">#global</button>
+            </div>
+            <div class="top-actions">
+                <button id="btn-theme" class="top-action-btn" onclick="toggleTheme()" title="Ganti Tema">☀️ Klasik</button>
+                <button id="toggle-users-btn" class="mobile-user-btn" onclick="toggleUserDrawer()">
+                    Menu (<span id="user-count">0</span>)
+                </button>
+            </div>
+        </div>
+
+        <!-- Banner status koneksi (muncul saat terputus) -->
+        <div id="conn-banner" class="conn-banner hidden"></div>
+
+        <!-- Area Kerja Utama -->
+        <div class="workspace">
+            <!-- Sisi Kiri: Kotak Chat -->
+            <div class="chat-panel">
+                <div id="chat-messages" class="chat-messages"></div>
+
+                <!-- Popup Daftar Emoji Cepat -->
+                <div id="emoji-picker" class="emoji-picker hidden"></div>
+
+                <form id="message-form" class="input-bar">
+                    <span id="my-nick-label" class="nick-prefix"></span>
+                    <input type="text" id="message-input" placeholder="Ketik pesan, /nick Baru, /me, /j #channel, atau /fp (di tab PM)..." maxlength="500" autocomplete="off" required>
+
+                    <!-- Input File Tersembunyi (Khusus Gambar) -->
+                    <input type="file" id="image-file-input" accept="image/png, image/jpeg, image/gif, image/webp" class="hidden">
+
+                    <!-- Tombol Kirim Gambar & Emoji di sebelah kanan input text, kiri tombol Kirim -->
+                    <button type="button" id="btn-pick-image" class="icon-btn" title="Kirim Gambar (Maks 2 MB)">🖼️</button>
+                    <button type="button" id="btn-emoji" class="icon-btn" title="Pilih Emoji">😊</button>
+                    <button type="submit">Kirim</button>
+                </form>
+            </div>
+
+            <!-- Backdrop gelap saat drawer dibuka di HP -->
+            <div id="drawer-backdrop" class="drawer-backdrop hidden" onclick="toggleUserDrawer()"></div>
+
+            <!-- Sisi Kanan: Daftar Channel & User Online -->
+            <aside id="user-panel" class="user-panel">
+                <!-- Bagian Daftar Channel -->
+                <div class="panel-title">
+                    <span>Channels</span>
+                    <div class="panel-actions">
+                        <button class="create-ch-btn" onclick="promptCreateChannel()" title="Buat / Gabung Channel Baru">+ Buat</button>
+                        <button class="close-drawer-btn" onclick="toggleUserDrawer()">✕</button>
+                    </div>
+                </div>
+                <div id="channel-list" class="channel-list"></div>
+
+                <!-- Bagian Daftar User -->
+                <div class="panel-title" style="border-top: 1px solid var(--border-color);">
+                    <span>Users Online</span>
+                </div>
+                <div id="user-list" class="user-list"></div>
+                <div id="panel-hint" class="panel-hint">Double-click user untuk PM</div>
+            </aside>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>
